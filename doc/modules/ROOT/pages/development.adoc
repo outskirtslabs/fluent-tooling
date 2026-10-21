@@ -130,3 +130,26 @@ nix build
 nix build .#tree-sitter-fluent
 nix flake check
 ----
+
+`nix flake check` covers the same tests and linting as `bb ci` through separate checks:
+
+* `rust`: Rust workspace tests, reusing the `ftl-lint` package build.
+* `clippy`: all workspace targets, with warnings denied.
+* `textmate`: TextMate tests with both Shiki regex engines.
+* `emacs`: all ERT tests, using the packaged linter, grammar, and Flycheck.
+* `formatting`: Nix, Rust, and the Prettier source paths checked by `bb fmt:check`. Imported fixtures are excluded.
+
+To run one check, select its attribute. Replace `x86_64-linux` with `aarch64-linux` on an ARM Linux host:
+
+[source,bash]
+----
+nix build .#checks.x86_64-linux.rust
+nix build .#checks.x86_64-linux.clippy
+nix build .#checks.x86_64-linux.textmate
+nix build .#checks.x86_64-linux.emacs
+nix build .#checks.x86_64-linux.formatting
+----
+
+Checks run for the current system; successful results may come from the Nix cache. The TextMate check installs hash-pinned pnpm dependencies offline with lifecycle scripts disabled.
+
+After changing `pnpm-lock.yaml`, set `pnpmDeps.hash` in `flake.nix` to an empty string, build the TextMate check, and replace the hash with the `got: sha256-…` value reported by Nix. Rebuild to verify it.

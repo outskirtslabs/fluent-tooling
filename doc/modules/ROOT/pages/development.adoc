@@ -1,6 +1,6 @@
 = Development
 
-The repository provides a reproducible Nix shell with Rust, Tree-sitter, Babashka, Clang, Emacs, and Flycheck.
+The repository provides a reproducible Nix shell with Rust, Tree-sitter, Babashka, Node.js, pnpm, Clang, Emacs, and Flycheck.
 
 == Enter the development shell
 
@@ -8,6 +8,15 @@ The repository provides a reproducible Nix shell with Rust, Tree-sitter, Babashk
 ----
 nix develop
 ----
+
+Install the JavaScript test dependencies once, and again when the lockfile changes:
+
+[source,bash]
+----
+pnpm install --ignore-scripts --frozen-lockfile
+----
+
+The TextMate test task never installs dependencies or runs lifecycle scripts.
 
 All commands below assume this shell unless shown with `nix develop --command`.
 
@@ -19,6 +28,9 @@ All commands below assume this shell unless shown with `nix develop --command`.
 
 |`grammar.js`, `src/`, `queries/`
 |Grammar definition, generated parser, scanner, and queries
+
+|`textmate/`, `test/textmate/`
+|Standalone TextMate JSON grammar, Shiki usage documentation, and highlighting tests
 
 |`crates/tree-sitter-fluent/`
 |Rust grammar bindings and parser tests
@@ -56,8 +68,11 @@ Babashka exposes the repository's development tasks:
 |`bb test:emacs`
 |Compile the grammar and run all ERT tests
 
+|`bb test:textmate` or `pnpm run test:textmate`
+|Test TextMate highlighting with Shiki's Oniguruma and JavaScript engines
+
 |`bb ci`
-|Run formatting, Clippy, Rust tests, and ERT tests
+|Run formatting, Clippy, Rust tests, TextMate tests, and ERT tests
 |===
 
 Run the complete quality gate with:
@@ -84,6 +99,12 @@ bb generate
 ----
 
 Review changes to `src/parser.c`, `src/grammar.json`, and `src/node-types.json` with the grammar change. Run `bb ci` after generation.
+
+== Maintain the TextMate grammar
+
+Edit `textmate/fluent.tmLanguage.json` directly; it has no generation step and no runtime dependency on VS Code. See https://github.com/outskirtslabs/fluent-tooling/blob/main/textmate/README.md[TextMate usage and scope notes].
+
+Regression tests load the local grammar through Shiki, validate intended-valid examples with the Fluent parser, and check scopes rather than theme colors. The existing FTL corpus supplies source-preservation checks for valid and malformed resources, plus engine parity checks for valid resources. Keep imported fixtures unchanged.
 
 == Run the linter from Cargo
 

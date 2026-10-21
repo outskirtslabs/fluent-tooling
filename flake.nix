@@ -77,6 +77,8 @@
             { package = pkgs.babashka; }
             { package = pkgs.cargo; }
             { package = pkgs.clippy; }
+            { package = pkgs.nodejs; }
+            { package = pkgs.pnpm; }
             { package = pkgs.prettier; }
             { package = pkgs.rustfmt; }
             { package = pkgs.tree-sitter; }

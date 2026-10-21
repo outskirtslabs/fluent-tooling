@@ -1,7 +1,7 @@
 = fluent-tooling
 
 ____
-Tree-sitter grammar, linter, and editor tooling for the https://projectfluent.org/[Fluent localization system] from Mozilla.
+Tree-sitter and TextMate grammars, linter, and editor tooling for the https://projectfluent.org/[Fluent localization system] from Mozilla.
 ____
 
 image:https://img.shields.io/badge/doc-outskirtslabs-orange.svg[doc,link=https://docs.outskirtslabs.com/fluent-tooling/next/]
@@ -11,7 +11,8 @@ image:https://ci.outskirtslabs.com/repos/github/outskirtslabs/fluent-tooling/bad
 This repository contains:
 
 * https://docs.outskirtslabs.com/fluent-tooling/next/ftl-lint[`ftl-lint`], a command-line linter with compiler-style diagnostics;
-* https://docs.outskirtslabs.com/fluent-tooling/next/tree-sitter[`tree-sitter-fluent`], an error-tolerant Tree-sitter grammar with Rust bindings; and
+* https://docs.outskirtslabs.com/fluent-tooling/next/tree-sitter[`tree-sitter-fluent`], an error-tolerant Tree-sitter grammar with Rust bindings;
+* https://github.com/outskirtslabs/fluent-tooling/blob/main/textmate/README.md[a TextMate grammar] for Shiki and other TextMate consumers; and
 * https://docs.outskirtslabs.com/fluent-tooling/next/emacs[`fluent-ts-mode`], a native Tree-sitter major mode for Emacs.
 
 Project status: *https://docs.outskirtslabs.com/open-source-vital-signs#experimental[Experimental]*.
@@ -57,6 +58,7 @@ Enter the reproducible development shell and run the complete quality gate:
 [source,bash]
 ----
 nix develop
+pnpm install --ignore-scripts --frozen-lockfile
 bb ci
 ----
 

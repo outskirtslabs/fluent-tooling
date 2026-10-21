@@ -11,10 +11,20 @@
     "tree-sitter",
     "fluent"
   ],
+  "scripts": {
+    "test:textmate": "node --test test/textmate/*.test.mjs"
+  },
+  "devDependencies": {
+    "@fluent/syntax": "0.19.0",
+    "shiki": "4.5.0"
+  },
   "files": [
     "grammar.js",
     "tree-sitter.json",
     "queries/*",
-    "src/**"
+    "src/**",
+    "textmate/*",
+    "licenses/*",
+    "NOTICE.md"
   ]
 }

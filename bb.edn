@@ -12,17 +12,21 @@
   {:doc "Format Rust and grammar sources"
    :task (do
            (shell "cargo fmt --all")
-           (shell "prettier --write grammar.js package.json tree-sitter.json"))}
+           (shell "prettier --write grammar.js package.json tree-sitter.json textmate/*.json textmate/*.md test/textmate/*.mjs"))}
 
   fmt:check
   {:doc "Check source formatting"
    :task (do
            (shell "cargo fmt --all --check")
-           (shell "prettier --check grammar.js package.json tree-sitter.json"))}
+           (shell "prettier --check grammar.js package.json tree-sitter.json textmate/*.json textmate/*.md test/textmate/*.mjs"))}
 
   test
   {:doc "Run all Rust tests"
    :task (shell "cargo test --workspace")}
+
+  test:textmate
+  {:doc "Test the TextMate grammar with both Shiki regex engines"
+   :task (shell "pnpm run test:textmate")}
 
   test:emacs
   {:doc "Run all Emacs ERT tests"
@@ -45,4 +49,5 @@
            (run 'fmt:check)
            (run 'lint)
            (run 'test)
+           (run 'test:textmate)
            (run 'test:emacs))}}}

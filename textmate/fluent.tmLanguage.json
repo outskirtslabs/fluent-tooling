@@ -1,0 +1,181 @@
+{
+  "name": "fluent",
+  "displayName": "Fluent",
+  "aliases": ["ftl"],
+  "fileTypes": ["ftl"],
+  "scopeName": "source.ftl",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#message"
+    },
+    {
+      "include": "#wrong-line"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.fluent",
+      "match": "^##?#?\\s.*$"
+    },
+    "message": {
+      "begin": "^(-?[a-zA-Z][a-zA-Z0-9_-]*\\s*=\\s*)",
+      "end": "^(?=[^ \\r\\n{])(?!\\.[a-zA-Z][a-zA-Z0-9_-]* *=)",
+      "beginCaptures": {
+        "1": {
+          "name": "support.class.message-identifier.fluent"
+        }
+      },
+      "contentName": "string.fluent",
+      "patterns": [
+        {
+          "include": "#attributes"
+        },
+        {
+          "include": "#placeable"
+        }
+      ]
+    },
+    "attributes": {
+      "match": "^ *(\\.[a-zA-Z][a-zA-Z0-9_-]* *= *)",
+      "captures": {
+        "1": { "name": "support.class.attribute-begin.fluent" }
+      }
+    },
+    "placeable": {
+      "begin": "({)",
+      "end": "(})|(?=^-?[a-zA-Z][a-zA-Z0-9_-]* *=|^#{1,3}(?: |$)|^ *\\.[a-zA-Z][a-zA-Z0-9_-]* *=)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.placeable.begin.fluent"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "keyword.placeable.end.fluent"
+        }
+      },
+      "contentName": "variable.other.placeable.content.fluent",
+      "patterns": [
+        { "include": "#inline-expression" },
+        { "include": "#selector" }
+      ]
+    },
+    "inline-expression": {
+      "patterns": [
+        { "include": "#placeable" },
+        { "include": "#placeable-string" },
+        { "include": "#placeable-function" },
+        { "include": "#call-arguments" },
+        { "include": "#number" },
+        { "include": "#placeable-reference-or-number" }
+      ]
+    },
+    "number": {
+      "match": "-?[0-9]+(?:\\.[0-9]+)?",
+      "name": "constant.numeric.fluent"
+    },
+    "placeable-reference-or-number": {
+      "name": "variable.other.placeable.reference-or-number.fluent",
+      "match": "[-$]?[a-zA-Z][a-zA-Z0-9_-]*(?:\\.[a-zA-Z][a-zA-Z0-9_-]*)?"
+    },
+    "placeable-function": {
+      "match": "[A-Z][A-Z0-9_-]*(?= *\\()",
+      "name": "support.function.placeable-function.call.begin.fluent"
+    },
+    "call-arguments": {
+      "begin": "(\\()",
+      "end": "(\\))|(?=}|^-?[a-zA-Z][a-zA-Z0-9_-]* *=|^#{1,3}(?: |$)|^ *\\.[a-zA-Z][a-zA-Z0-9_-]* *=)",
+      "beginCaptures": {
+        "1": { "name": "support.function.placeable-function.call.begin.fluent" }
+      },
+      "endCaptures": {
+        "1": { "name": "support.function.placeable-function.call.end.fluent" }
+      },
+      "contentName": "variable.other.placeable.content.fluent",
+      "patterns": [
+        { "include": "#function-named-argument" },
+        { "include": "#function-comma" },
+        { "include": "#function-positional-argument" },
+        { "include": "#inline-expression" },
+        { "match": ":", "name": "punctuation.separator.fluent" }
+      ]
+    },
+    "function-comma": {
+      "name": "support.function.function-comma.fluent",
+      "match": ","
+    },
+    "function-positional-argument": {
+      "name": "variable.other.function.positional-argument.fluent",
+      "match": "\\$[a-zA-Z0-9_-]+"
+    },
+    "function-named-argument": {
+      "match": "([a-zA-Z][a-zA-Z0-9_-]*)( *:)",
+      "captures": {
+        "1": { "name": "support.function.named-argument.name.fluent" },
+        "2": { "name": "punctuation.separator.fluent" }
+      }
+    },
+    "placeable-string": {
+      "begin": "(\")",
+      "end": "(\")|$",
+      "beginCaptures": {
+        "1": {
+          "name": "variable.other.placeable-string-begin.fluent"
+        }
+      },
+      "endCaptures": {
+        "1": {
+          "name": "variable.other.placeable-string-end.fluent"
+        }
+      },
+      "contentName": "string.placeable-string-content.fluent",
+      "patterns": [
+        {
+          "match": "\\\\(?:[\\\"\\\\]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{6})",
+          "name": "constant.character.escape.fluent"
+        }
+      ]
+    },
+    "selector": {
+      "begin": "(->)",
+      "end": "(?=}|^-?[a-zA-Z][a-zA-Z0-9_-]* *=|^#{1,3}(?: |$)|^ *\\.[a-zA-Z][a-zA-Z0-9_-]* *=)",
+      "beginCaptures": {
+        "1": {
+          "name": "support.function.selector.begin.fluent"
+        }
+      },
+      "contentName": "string.selector.content.fluent",
+      "patterns": [
+        { "include": "#placeable" },
+        {
+          "include": "#selector-item"
+        }
+      ]
+    },
+    "selector-item": {
+      "begin": "^ *(\\*?\\[)",
+      "end": "(\\])|(?=}|^-?[a-zA-Z][a-zA-Z0-9_-]* *=|^#{1,3}(?: |$)|^ *\\.[a-zA-Z][a-zA-Z0-9_-]* *=)",
+      "beginCaptures": {
+        "1": { "name": "support.function.selector-item.begin.fluent" }
+      },
+      "endCaptures": {
+        "1": { "name": "support.function.selector-item.begin.fluent" }
+      },
+      "contentName": "variable.other.selector-item.begin.fluent",
+      "patterns": [
+        {
+          "match": "[a-zA-Z][a-zA-Z0-9_-]*",
+          "name": "variable.other.selector-item.begin.fluent"
+        },
+        { "include": "#number" }
+      ]
+    },
+    "wrong-line": {
+      "match": ".*",
+      "name": "invalid.illegal.wrong-line.fluent"
+    }
+  }
+}

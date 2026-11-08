@@ -4,7 +4,7 @@ This repository uses a single-context domain-documentation layout.
 
 ## Before exploring, read these
 
-- `CONTEXT.md` at the repository root.
+- `GLOSSARY.md` at the repository root.
 - Relevant ADRs under `docs/adr/`.
 
 If these files do not exist, proceed silently. Skill(domain-modeling) creates them lazily when terminology or architectural decisions are resolved.
@@ -13,14 +13,14 @@ If these files do not exist, proceed silently. Skill(domain-modeling) creates th
 
 ```text
 /
-├── CONTEXT.md
+├── GLOSSARY.md
 ├── docs/adr/
 └── src/
 ```
 
 ## Use the glossary's vocabulary
 
-When output names a domain concept, use the term defined in `CONTEXT.md`. Do not drift to synonyms the glossary explicitly avoids.
+When output names a domain concept, use the term defined in `GLOSSARY.md`. Do not drift to synonyms the glossary explicitly avoids.
 
 If a required concept is absent, reconsider whether the term belongs to the project or note the gap for Skill(domain-modeling).
 

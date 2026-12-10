@@ -1,6 +1,6 @@
 {:deps {outskirtslabs/bb-tasks
         {:git/url "https://github.com/outskirtslabs/bb-tasks"
-         :git/sha "530c28d07af097e27a7118fdae823cc532bca76c"}}
+         :git/sha "6ca7e6e76acf025bf724049416231b84ab987c40"}}
  :tasks
  {:requires ([ol.bb-tasks.sync-readme :as sync-readme])
 

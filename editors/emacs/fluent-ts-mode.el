@@ -185,7 +185,7 @@ NODE itself may match."
 
 (defun fluent-ts-mode--ancestor-start (node types)
   "Return the start of NODE's nearest ancestor in TYPES."
-  (when-let ((ancestor (fluent-ts-mode--ancestor node types)))
+  (when-let* ((ancestor (fluent-ts-mode--ancestor node types)))
     (treesit-node-start ancestor)))
 
 (defun fluent-ts-mode--placeable-for-selector (node)
@@ -198,12 +198,12 @@ NODE itself may match."
   "Return an indentation anchor and offset for value content at NODE."
   (cond
    ((fluent-ts-mode--ancestor node '("default_variant" "selector_variant"))
-    (when-let ((placeable (fluent-ts-mode--placeable-for-selector node)))
+    (when-let* ((placeable (fluent-ts-mode--placeable-for-selector node)))
       (cons (treesit-node-start placeable)
             (* 2 fluent-ts-mode-indent-offset))))
-   ((when-let ((attribute (fluent-ts-mode--ancestor node '("attribute"))))
+   ((when-let* ((attribute (fluent-ts-mode--ancestor node '("attribute"))))
       (cons (treesit-node-start attribute) fluent-ts-mode-indent-offset)))
-   ((when-let ((entry (fluent-ts-mode--ancestor node '("message" "term"))))
+   ((when-let* ((entry (fluent-ts-mode--ancestor node '("message" "term"))))
       (cons (treesit-node-start entry) fluent-ts-mode-indent-offset)))
    (t nil)))
 
@@ -221,21 +221,21 @@ pair suitable for `treesit-indent-function'."
                      "file_comment" "group_comment"))
       (cons (line-beginning-position) 0))
      ((eq character ?})
-      (if-let ((placeable (fluent-ts-mode--placeable-for-selector context)))
+      (if-let* ((placeable (fluent-ts-mode--placeable-for-selector context)))
           (cons (treesit-node-start placeable) 0)
         (cons bol 0)))
      ((eq character ?*)
-      (if-let ((placeable (fluent-ts-mode--placeable-for-selector context)))
+      (if-let* ((placeable (fluent-ts-mode--placeable-for-selector context)))
           (cons (treesit-node-start placeable)
                 (max 0 (1- fluent-ts-mode-indent-offset)))
         (cons bol 0)))
      ((eq character ?\[)
-      (if-let ((placeable (fluent-ts-mode--placeable-for-selector context)))
+      (if-let* ((placeable (fluent-ts-mode--placeable-for-selector context)))
           (cons (treesit-node-start placeable) fluent-ts-mode-indent-offset)
         (cons bol 0)))
      ((eq character ?.)
-      (if-let ((entry-start
-                (fluent-ts-mode--ancestor-start context '("message" "term"))))
+      (if-let* ((entry-start
+                 (fluent-ts-mode--ancestor-start context '("message" "term"))))
           (cons entry-start fluent-ts-mode-indent-offset)
         (cons bol 0)))
      ((fluent-ts-mode--value-anchor context))
@@ -243,8 +243,8 @@ pair suitable for `treesit-indent-function'."
 
 (defun fluent-ts-mode--defun-name (node)
   "Return the identifier for Fluent definition NODE."
-  (when-let ((identifier
-              (treesit-node-child-by-field-name node "id")))
+  (when-let* ((identifier
+               (treesit-node-child-by-field-name node "id")))
     (treesit-node-text identifier t)))
 
 (defun fluent-ts-mode--enable-flymake ()

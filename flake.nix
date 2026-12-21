@@ -93,13 +93,14 @@
             src = ./.;
             nativeBuildInputs = [
               pkgs.nodejs
-              pkgs.pnpm
+              pkgs.pnpm_10
               pkgs.pnpmConfigHook
             ];
             pnpmDeps = pkgs.fetchPnpmDeps {
+              pnpm = pkgs.pnpm_10;
               inherit (finalAttrs) pname version src;
               fetcherVersion = 4;
-              hash = "sha256-7f6yp/h+8BixKCenYRIq6iFmEG247snZvibNjdI1ooQ=";
+              hash = "sha256-KLgFigQ2ftf6g/6B5uabm8YwIoWxziB1dvHL3WCQT40=";
             };
             dontBuild = true;
             doCheck = true;
@@ -154,7 +155,7 @@
             { package = pkgs.cargo; }
             { package = pkgs.clippy; }
             { package = pkgs.nodejs; }
-            { package = pkgs.pnpm; }
+            { package = pkgs.pnpm_10; }
             { package = pkgs.prettier; }
             { package = pkgs.rustfmt; }
             { package = pkgs.tree-sitter; }
